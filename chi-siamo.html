@@ -98,7 +98,7 @@
 
           <title>Formulario de contacto B2B</title>  
           <div class="b2b-form-wrapper">
-            <form action="#" method="POST" class="collab-form">
+            <form class="collab-form">
               <div class="form-group">
                 <label for="azienda">Nome Azienda / Studio *</label>
                 <input type="text" id="azienda" name="azienda" placeholder="Es. Colorificio Rossi" required>
@@ -161,29 +161,33 @@
   </div>
 </footer>
 <script>
-    const collabForm = document.querySelector("main form");
+    document.addEventListener("DOMContentLoaded", function () {
+      const collabForm = document.querySelector(".collab-form") || document.querySelector("form");
+      if (!collabForm) return;
 
-    collabForm.addEventListener("submit", function (event) {
-      event.preventDefault();
+      collabForm.addEventListener("submit", function (event) {
+        event.preventDefault();
 
-      const nome = document.getElementById("nome").value.trim();
-      let feedback = document.getElementById("collab-feedback");
+        const nomeInput = document.getElementById("nome");
+        const nome = nomeInput ? nomeInput.value.trim() : "";
+        let feedback = document.getElementById("collab-feedback");
 
-      if (!feedback) {
-        feedback = document.createElement("p");
-        feedback.id = "collab-feedback";
-        feedback.style.marginTop = "16px";
-        feedback.style.padding = "14px 16px";
-        feedback.style.backgroundColor = "#EAE5DE";
-        feedback.style.borderLeft = "3px solid #C86D51";
-        feedback.style.color = "#2C2E30";
-        feedback.style.fontSize = "0.9rem";
-        collabForm.appendChild(feedback);
-      }
+        if (!feedback) {
+          feedback = document.createElement("p");
+          feedback.id = "collab-feedback";
+          feedback.style.marginTop = "16px";
+          feedback.style.padding = "14px 16px";
+          feedback.style.backgroundColor = "#EAE5DE";
+          feedback.style.borderLeft = "3px solid #C86D51";
+          feedback.style.color = "#2C2E30";
+          feedback.style.fontSize = "0.9rem";
+          collabForm.appendChild(feedback);
+        }
 
-      const saluto = nome ? `Grazie, ${nome}!` : "Grazie!";
-      feedback.textContent = `${saluto} Abbiamo ricevuto la tua richiesta di collaborazione. Il team Tonalia ti risponderà al più presto.`;
-      collabForm.reset();
+        const saluto = nome ? `Grazie, ${nome}!` : "Grazie!";
+        feedback.textContent = `${saluto} Abbiamo ricevuto la tua richiesta di collaborazione. Il team Tonalia ti risponderà al più presto.`;
+        collabForm.reset();
+      });
     });
   </script>
 </body>  
