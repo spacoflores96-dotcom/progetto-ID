@@ -70,7 +70,7 @@
           <p>Raccontaci la tua idea.<br>Iniziamo a progettarla insieme.</p>
         </div>
 
-        <form class="collab-form" action="#" method="post">
+        <form class="collab-form">
           <div class="form-row">
             <div class="form-group">
               <label for="nome">Nome</label>
@@ -119,6 +119,40 @@
   </footer>
 
   <script src="moodboards-data.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const resultForm = document.querySelector(".collab-form");
+      if (!resultForm) return;
+
+      resultForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const nomeInput = document.getElementById("nome");
+        const nome = nomeInput ? nomeInput.value.trim() : "";
+        const codeEl = document.getElementById("code-output");
+        const codice = codeEl ? codeEl.textContent.trim() : "";
+
+        let feedback = document.getElementById("config-feedback");
+
+        if (!feedback) {
+          feedback = document.createElement("p");
+          feedback.id = "config-feedback";
+          feedback.style.marginTop = "16px";
+          feedback.style.padding = "14px 16px";
+          feedback.style.backgroundColor = "#EAE5DE";
+          feedback.style.borderLeft = "3px solid #C86D51";
+          feedback.style.color = "#2C2E30";
+          feedback.style.fontSize = "0.9rem";
+          resultForm.appendChild(feedback);
+        }
+
+        const saluto = nome ? `Grazie, ${nome}!` : "Grazie!";
+        const rifMoodboard = codice ? ` (rif. ${codice})` : "";
+        feedback.textContent = `${saluto} Abbiamo preso in carico la tua richiesta per il Render 3D + Lista della Spesa${rifMoodboard}. Ti ricontatteremo al più presto.`;
+        resultForm.reset();
+      });
+    });
+  </script>
 </body>
 </html>
 
