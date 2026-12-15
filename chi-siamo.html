@@ -160,9 +160,32 @@
     </div>
   </div>
 </footer>
-   </body>
-</html>
+<script>
+    const collabForm = document.querySelector("main form");
 
-</body>
+    collabForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const nome = document.getElementById("nome").value.trim();
+      let feedback = document.getElementById("collab-feedback");
+
+      if (!feedback) {
+        feedback = document.createElement("p");
+        feedback.id = "collab-feedback";
+        feedback.style.marginTop = "16px";
+        feedback.style.padding = "14px 16px";
+        feedback.style.backgroundColor = "#EAE5DE";
+        feedback.style.borderLeft = "3px solid #C86D51";
+        feedback.style.color = "#2C2E30";
+        feedback.style.fontSize = "0.9rem";
+        collabForm.appendChild(feedback);
+      }
+
+      const saluto = nome ? `Grazie, ${nome}!` : "Grazie!";
+      feedback.textContent = `${saluto} Abbiamo ricevuto la tua richiesta di collaborazione. Il team Tonalia ti risponderà al più presto.`;
+      collabForm.reset();
+    });
+  </script>
+</body>  
 </html>
 
