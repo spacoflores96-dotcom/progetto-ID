@@ -96,20 +96,19 @@
          <label for="user_name">Nome</label>
          <input type="text" id="user_name" name="user_name" placeholder="Il tuo nome" required>
        </div>
-       <div class="form-gropu">
+       <div class="form-group">
          <label for="user_email">Email</label>
          <input type="email" id="user_email" name="user_email" placeholder="nome@email.it" required>
        </div>
              </div>
        <div class="form-group">
-         <label for="message">Messagio</label>
-         <textarea id="message" name="message" rows="4" placeholder="parlaci della stanza, dei tuoi desideri o del tuo progetto..."></textarea>
+         <label for="message">Messaggio</label>
+         <textarea id="message" name="message" rows="4" placeholder="Parlaci della stanza, dei tuoi desideri o del tuo progetto..."></textarea>
           </div>
          <button type="submit" class="btn-submit">RICHIEDI IL TUO RENDER 3D </button>  
       </form>
        </section>
    </main>
-   <footer>
      <footer class="site-footer">
   <div class="footer-content">
     <div>
@@ -133,5 +132,31 @@
     </div>
   </div>
 </footer>
+<script>
+    const renderForm = document.querySelector(".render-form");
+
+    renderForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const nome = document.getElementById("user_name").value.trim();
+      let feedback = document.getElementById("render-feedback");
+
+      if (!feedback) {
+        feedback = document.createElement("p");
+        feedback.id = "render-feedback";
+        feedback.style.marginTop = "16px";
+        feedback.style.padding = "14px 16px";
+        feedback.style.backgroundColor = "#EAE5DE";
+        feedback.style.borderLeft = "3px solid #C86D51";
+        feedback.style.color = "#2C2E30";
+        feedback.style.fontSize = "0.9rem";
+        renderForm.appendChild(feedback);
+      }
+
+      const saluto = nome ? `Grazie, ${nome}!` : "Grazie!";
+      feedback.textContent = `${saluto} Abbiamo preso in carico la tua richiesta per il Render 3D. Ti ricontatteremo al più presto.`;
+      renderForm.reset();
+    });
+  </script>
    </body>
 </html>
